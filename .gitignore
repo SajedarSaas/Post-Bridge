@@ -1,0 +1,7 @@
+.env
+.data/
+api/_bundle.mjs
+node_modules/
+apps/*/node_modules/
+packages/*/node_modules/
+server/*/node_modules/

@@ -1,0 +1,13 @@
+{
+  "name": "@post-bridge/server-services",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@post-bridge/domain": "*",
+    "@post-bridge/integrations": "*"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

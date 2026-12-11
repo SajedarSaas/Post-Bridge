@@ -1,0 +1,8 @@
+{
+  "name": "@post-bridge/ai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "pg": "latest" }
+}

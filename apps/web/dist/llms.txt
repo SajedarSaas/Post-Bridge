@@ -1,0 +1,18 @@
+# Sajilo Studio
+
+Sajilo Studio is a social publishing workspace for creators, founders, and operators.
+
+Core capabilities:
+- Connect official social accounts through OAuth.
+- Create one post and target selected accounts.
+- Upload media through signed upload URLs.
+- Publish immediately, schedule for later, or save drafts.
+- Inspect per-platform publishing results and beta analytics.
+- Use the REST API, CLI, and MCP server with scoped bearer keys.
+
+The product does not collect social-platform passwords, provide a social inbox, or support Reddit.
+
+The public homepage is `/`; the authenticated workspace is `/app`.
+Public resources include `/help`, `/blog`, `/growth-guide`, `/affiliate`, `/status`, `/changelog`, `/tools`, browser-local tools at `/tools/carousel`, `/tools/grid`, `/tools/handle-checker`, `/tools/tiktok-username`, `/tools/youtube/title`, `/tools/youtube/tags`, `/tools/linkedin/formatter`, and `/tools/x/timeline-blocker`, plus `/support` and comparison pages under `/compare/`.
+Developer resources include `/agents`, `/mcp`, the versioned REST API, the CLI, and the repository guide at `docs/MCP-CLI-SETUP.md`.
+Legal resources include `/terms`, `/privacy`, `/dpa`, and `/data-deletion`.

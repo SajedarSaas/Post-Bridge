@@ -1,0 +1,13 @@
+{
+  "name": "@post-bridge/analytics",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@post-bridge/domain": "*",
+    "pg": "latest"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

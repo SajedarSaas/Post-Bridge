@@ -1,0 +1,11 @@
+.analytics-actions{display:flex;align-items:center;gap:7px}
+.analytics-actions select,.analytics-toolbar select{border:1px solid #e5e7ee;border-radius:7px;background:#fff;color:#666a77;padding:9px 10px;font:600 10px 'DM Sans'}
+.analytics-toolbar{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:22px 0 0}
+.analytics-toolbar label{display:flex;flex-direction:column;gap:6px;color:#969aa7;font-size:10px;font-weight:600}
+.timeframe-toggle{display:flex;gap:4px;padding:4px;background:#fff;border:1px solid #e8eaf0;border-radius:8px}
+.timeframe-toggle button{border:0;border-radius:5px;background:transparent;color:#858895;padding:7px 10px;font:600 10px 'DM Sans';cursor:pointer}
+.timeframe-toggle button.active{background:#ecfdf3;color:#16a34a}
+.analytics-trend{height:170px;display:flex;align-items:end;gap:10px;border-top:1px solid #f0f1f4;border-bottom:1px solid #f0f1f4;margin-top:18px;padding:15px 5px 0}
+.trend-column{height:100%;display:flex;flex:1;min-width:20px;flex-direction:column;align-items:center;justify-content:end;gap:7px}
+.trend-column span{width:100%;max-width:30px;min-height:8px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#8874e4,#b9aaf3)}
+.trend-column small{color:#9da1ae;font-size:8px}

@@ -1,0 +1,12 @@
+{
+  "name": "@post-bridge/db",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module"
+  ,"dependencies": {
+    "@post-bridge/domain": "*",
+    "@post-bridge/auth": "*",
+    "@post-bridge/server-services": "*",
+    "pg": "latest"
+  }
+}

@@ -1,0 +1,237 @@
+openapi: 3.0.3
+info:
+  title: Post Bridge Developer API
+  version: 1.0.0
+  description: Create, schedule, and inspect cross-platform social posts.
+servers:
+  - url: https://api.post-bridge.com
+  - url: http://localhost:8787
+security:
+  - ApiKeyAuth: []
+paths:
+  /v1/models:
+    get:
+      summary: List API models and capabilities
+      responses:
+        '200': { description: Models returned }
+  /v1/ai/caption:
+    post:
+      summary: Generate an AI caption draft
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prompt]
+              properties:
+                prompt: { type: string }
+                language: { type: string }
+                tone: { type: string }
+                platform: { type: string }
+      responses:
+        '200': { description: Caption draft and remaining monthly credits }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /v1/social-accounts:
+    get:
+      summary: List connected social accounts
+      responses:
+        '200': { description: Social accounts returned }
+  /v1/posts:
+    get:
+      summary: List posts
+      parameters:
+        - { name: status, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        '200': { description: Posts returned }
+        '429': { $ref: '#/components/responses/RateLimited' }
+    post:
+      summary: Create, schedule, or save a post
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          description: Reuse the same key to safely retry a request. Reusing it with a different body returns 409.
+          schema: { type: string, minLength: 8, maxLength: 255 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePost'
+      responses:
+        '201': { description: Post created }
+        '200': { description: Original post returned for an idempotent replay }
+        '409': { description: Idempotency key conflicts with a different request body }
+        '400': { description: Validation failed }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /v1/posts/bulk:
+    post:
+      summary: Create and schedule up to 100 posts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BulkCreatePosts'
+      responses:
+        '201': { description: All posts were created }
+        '207': { description: Partial results with per-item errors }
+        '400': { description: Invalid batch or post data }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /v1/posts/{postId}:
+    parameters:
+      - { name: postId, in: path, required: true, schema: { type: string } }
+    get:
+      summary: Get one post and its per-account results
+      responses:
+        '200': { description: Post returned }
+        '404': { description: Post not found }
+    patch:
+      summary: Update a draft or scheduled post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                caption: { type: string }
+                scheduledFor: { type: string, format: date-time, nullable: true }
+                isDraft: { type: boolean }
+      responses:
+        '200': { description: Post updated }
+        '404': { description: Post not found }
+    delete:
+      summary: Delete a draft or scheduled post
+      responses:
+        '204': { description: Post deleted }
+        '404': { description: Post not found }
+  /v1/analytics:
+    get:
+      summary: List analytics records
+      parameters:
+        - { name: provider, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Analytics returned }
+  /v1/media/upload-url:
+    post:
+      summary: Create a signed media upload URL
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fileName, mimeType, byteSize]
+              properties:
+                fileName: { type: string }
+                mimeType: { type: string }
+                byteSize: { type: integer, minimum: 1 }
+      responses:
+        '200': { description: Signed upload URL returned }
+        '400': { description: Invalid media metadata }
+  /v1/media:
+    get:
+      summary: List media assets
+      responses:
+        '200': { description: Media assets returned }
+  /v1/media/{assetId}:
+    put:
+      summary: Complete a media upload with base64 content
+      parameters:
+        - { name: assetId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [base64]
+              properties:
+                base64: { type: string, format: byte }
+                uploadToken: { type: string, description: Optional upload token returned by the signed upload flow }
+      responses:
+        '200': { description: Media uploaded }
+    delete:
+      summary: Delete a media asset
+      parameters:
+        - { name: assetId, in: path, required: true, schema: { type: string } }
+      responses:
+        '204': { description: Media asset deleted }
+  /v1/analytics/sync:
+    post:
+      summary: Synchronize supported analytics
+      responses:
+        '200': { description: Analytics synchronized }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /v1/social-accounts/connect-link:
+    post:
+      summary: Create a short-lived external connection link
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                provider: { type: string }
+                externalReference: { type: string }
+      responses:
+        '201': { description: Connect link created }
+  /api/connect-links/{token}/start:
+    post:
+      summary: Start OAuth redemption for an external connect link
+      security: []
+      parameters:
+        - { name: token, in: path, required: true, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                provider: { type: string, enum: [facebook, instagram] }
+      responses:
+        '200': { description: OAuth authorization URL returned }
+        '409': { description: Link already used }
+        '410': { description: Link expired or invalid }
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: pb_live_
+  responses:
+    RateLimited:
+      description: More than 10 requests were made in one second. Retry with backoff.
+  schemas:
+    CreatePost:
+      type: object
+      required: [destinations]
+      properties:
+        caption: { type: string, maxLength: 2200 }
+        scheduledFor: { type: string, format: date-time, nullable: true }
+        isDraft: { type: boolean, default: false }
+        assetIds: { type: array, items: { type: string } }
+        destinations:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [connectionId]
+            properties:
+              connectionId: { type: string }
+              platformConfiguration: { type: object, additionalProperties: true }
+    BulkCreatePosts:
+      type: object
+      required: [posts]
+      properties:
+        posts:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/CreatePost'

@@ -1,0 +1,24 @@
+{
+  "name": "@post-bridge/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env --import tsx src/server.ts",
+    "start": "node --env-file-if-exists=../../.env --import tsx src/server.ts"
+  },
+  "dependencies": {
+    "@post-bridge/domain": "*",
+    "@post-bridge/auth": "*",
+    "@post-bridge/billing": "*",
+    "@post-bridge/teams": "*",
+    "@post-bridge/analytics": "*",
+    "@post-bridge/api-keys": "*",
+    "@post-bridge/media": "*",
+    "@post-bridge/integrations": "*",
+    "@post-bridge/server-services": "*"
+  },
+  "exports": {
+    ".": "./src/routes.ts"
+  }
+}

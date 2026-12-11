@@ -1,0 +1,25 @@
+{
+  "name": "post-bridge-nepal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*", "server/*"],
+  "scripts": {
+    "dev": "concurrently -k \"npm --workspace server/api run dev\" \"npm --workspace apps/web run dev\"",
+    "start": "npm --workspace server/api run start",
+    "build": "npm --workspace apps/web run build && npm --workspace apps/cli run build && npm --workspace apps/mcp run build",
+    "build:api": "esbuild server/api/src/server.ts --bundle --platform=node --format=esm --outfile=api/_bundle.mjs --external:pg-native --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\"",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test scripts/core-loop.test.ts scripts/api-integration.test.ts",
+    "smoke": "node scripts/smoke-check.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/pg": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "concurrently": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}

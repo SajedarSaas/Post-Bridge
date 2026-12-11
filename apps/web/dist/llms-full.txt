@@ -1,0 +1,32 @@
+# Sajilo Studio product reference
+
+Sajilo Studio is a multi-workspace social publishing and scheduling product inspired by the workflow category of Post Bridge. It uses a distinct brand, interface, and implementation.
+
+## Core workflow
+
+Users authenticate, connect official social accounts, compose a post, select destinations, upload optional media, publish immediately or schedule in their workspace timezone, and inspect per-platform results. A failure on one destination does not erase successful destinations.
+
+## Supported provider model
+
+The product models Facebook, Instagram, YouTube, TikTok, X, LinkedIn, Threads, Bluesky, Pinterest, and Google Business. Availability depends on official provider credentials, scopes, quotas, review status, and account eligibility.
+
+## Developer access
+
+The versioned REST API uses scoped, revocable bearer API keys. The CLI wraps account, post, bulk scheduling, analytics, and media upload-link operations. The MCP server uses Streamable HTTP, OAuth authorization-code flow, S256 PKCE, dynamic client registration, and read/write/analytics scopes. API keys are not accepted in URLs.
+
+## Public resources
+
+- `/` marketing homepage
+- `/app` authenticated workspace
+- `/help` searchable help center
+- `/tools` no-account caption utility
+- `/tools/carousel` browser-local carousel image splitter
+- `/tools/grid` browser-local grid image maker
+- `/agents` automation overview
+- `/mcp` MCP overview
+- `/about` product overview
+- `/terms`, `/privacy`, `/dpa`, `/data-deletion`, `/support`
+
+## Data and security
+
+Workspaces isolate posts, media, connections, analytics, teams, and developer keys. Provider credentials are encrypted in durable deployments, API keys are hashed, media access is signed, OAuth state is single-use and expiring, and deletion requests enter a 30-day recovery window before purge.

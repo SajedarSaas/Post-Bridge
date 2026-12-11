@@ -1,0 +1,12 @@
+{
+  "name": "@post-bridge/worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "worker": "node --env-file-if-exists=../../.env --import tsx src/run.ts"
+  },
+  "dependencies": {
+    "@post-bridge/server-services": "*"
+  }
+}
